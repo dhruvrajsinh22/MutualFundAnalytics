@@ -10,3 +10,7 @@ Sub Categories
  'Liquid' 'Index/ETF' 'Flexi Cap' 'Index' 'Large & Mid Cap' 'ELSS']
 Risk category
 ['Moderate' 'Very High' 'Low' 'High' 'Moderately High']
+
+AMFI Code Validation:
+- Total Missing Codes: 0
+- All AMFI codes from fund_master are present in nav_history.
