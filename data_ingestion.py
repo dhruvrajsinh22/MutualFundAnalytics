@@ -1,19 +1,36 @@
-import pandas as pd
+"""
+data_ingestion.py
+Day 1 - Task 3: Load and inspect all 10 raw mutual fund datasets.
+"""
+
 import os
+import pandas as pd
 
-folder_path = "data/raw"
-files = [f for f in os.listdir(folder_path) if f.endswith(".csv")]
-for file in files:
-    print("="*70)
-    print("Dataset:", file)
-    
-    df = pd.read_csv(os.path.join(folder_path, file))
+RAW_DATA_DIR = "data/raw"
 
-    print("\nShape:")
-    print(df.shape)
-    print("\nData Types:")
-    print(df.dtypes)
-    print("\nFirst 5 Rows:")
-    print(df.head())
-    print("\nMissing Values:")
-    print(df.isnull().sum())
+
+def list_csv_files(folder):
+    all_files = os.listdir(folder)
+    csv_files = [f for f in all_files if f.endswith(".csv")]
+    return csv_files
+
+
+def inspect_dataframe(filepath):
+    df = pd.read_csv(filepath)
+    print(f"\n--- {filepath} ---")
+    print("Shape:", df.shape)
+    print("\nDtypes:\n", df.dtypes)
+    print("\nHead:\n", df.head())
+    print("\nNulls:\n", df.isnull().sum())
+    return df
+
+
+def main():
+    csv_files = list_csv_files(RAW_DATA_DIR)
+    for file in csv_files:
+        full_path = os.path.join(RAW_DATA_DIR, file)
+        inspect_dataframe(full_path)
+
+
+if __name__ == "__main__":
+    main()

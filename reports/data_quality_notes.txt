@@ -1,0 +1,12 @@
+Fund Houses
+['SBI Mutual Fund' 'HDFC Mutual Fund' 'ICICI Prudential MF'
+ 'Nippon India MF' 'Kotak Mahindra MF' 'Axis Mutual Fund'
+ 'Aditya Birla Sun Life MF' 'UTI Mutual Fund' 'Mirae Asset MF'
+ 'DSP Mutual Fund']
+Categories
+['Equity' 'Debt']
+Sub Categories
+['Large Cap' 'Small Cap' 'Gilt' 'Mid Cap' 'Short Duration' 'Value'
+ 'Liquid' 'Index/ETF' 'Flexi Cap' 'Index' 'Large & Mid Cap' 'ELSS']
+Risk category
+['Moderate' 'Very High' 'Low' 'High' 'Moderately High']
