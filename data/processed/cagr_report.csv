@@ -1,0 +1,41 @@
+amfi_code,cagr_1yr,cagr_3yr,cagr_5yr,scheme_name,fund_house,category
+100016,-0.022258,0.012924,0.026371,HDFC Top 100 Fund - Regular Plan - Growth,HDFC Mutual Fund,Equity
+100025,0.037076,0.039155,0.044582,HDFC Short Term Debt Fund - Regular - Growth,HDFC Mutual Fund,Debt
+100033,0.532772,0.32434,0.301232,HDFC Mid-Cap Opportunities Fund - Regular - Growth,HDFC Mutual Fund,Equity
+101206,0.479638,0.289602,0.235384,ABSL Frontline Equity Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity
+101207,-0.240003,-0.041515,0.079388,ABSL Small Cap Fund - Regular - Growth,Aditya Birla Sun Life MF,Equity
+101208,0.072418,0.063143,0.06509,ABSL Liquid Fund - Regular - Growth,Aditya Birla Sun Life MF,Debt
+102885,0.202229,0.196624,0.182324,UTI Nifty 50 Index Fund - Regular - Growth,UTI Mutual Fund,Equity
+102886,-0.16808,-0.007672,0.011717,UTI Mid Cap Fund - Regular - Growth,UTI Mutual Fund,Equity
+102887,0.13593,0.255497,0.168411,UTI Flexi Cap Fund - Regular - Growth,UTI Mutual Fund,Equity
+118632,0.340079,0.226466,0.240495,Nippon India Large Cap Fund - Regular - Growth,Nippon India MF,Equity
+118633,0.255595,0.210847,0.162742,Nippon India Large Cap Fund - Direct - Growth,Nippon India MF,Equity
+118634,0.158229,0.08006,0.163735,Nippon India Small Cap Fund - Regular - Growth,Nippon India MF,Equity
+118635,0.225102,0.200032,0.159572,Nippon India ETF Nifty 50 BeES,Nippon India MF,Equity
+118636,0.104625,0.040613,0.053169,Nippon India Gilt Securities Fund - Regular - Growth,Nippon India MF,Debt
+119092,0.016102,0.005258,0.06368,Axis Bluechip Fund - Regular - Growth,Axis Mutual Fund,Equity
+119093,0.197815,0.208116,0.078976,Axis Bluechip Fund - Direct - Growth,Axis Mutual Fund,Equity
+119094,0.222779,0.351025,0.282144,Axis Midcap Fund - Regular - Growth,Axis Mutual Fund,Equity
+119095,-0.428195,-0.117033,0.015215,Axis Small Cap Fund - Regular - Growth,Axis Mutual Fund,Equity
+119120,0.055259,0.05839,0.058894,SBI Magnum Gilt Fund - Regular Plan - Growth,SBI Mutual Fund,Debt
+119551,0.604893,0.304486,0.258047,SBI Bluechip Fund - Regular Plan - Growth,SBI Mutual Fund,Equity
+119552,0.057101,0.162634,0.215242,SBI Bluechip Fund - Direct Plan - Growth,SBI Mutual Fund,Equity
+119598,0.828516,0.266631,0.324235,SBI Small Cap Fund - Regular Plan - Growth,SBI Mutual Fund,Equity
+119599,0.13958,-0.013371,0.020545,SBI Small Cap Fund - Direct Plan - Growth,SBI Mutual Fund,Equity
+120503,0.084951,0.13975,0.187853,ICICI Pru Bluechip Fund - Regular - Growth,ICICI Prudential MF,Equity
+120504,0.130738,0.324789,0.232951,ICICI Pru Bluechip Fund - Direct - Growth,ICICI Prudential MF,Equity
+120505,0.296277,0.317692,0.328274,ICICI Pru Midcap Fund - Regular - Growth,ICICI Prudential MF,Equity
+120506,0.41853,0.184174,0.170849,ICICI Pru Value Discovery Fund - Regular - Growth,ICICI Prudential MF,Equity
+120507,0.074303,0.073925,0.072375,ICICI Pru Liquid Fund - Regular - Growth,ICICI Prudential MF,Debt
+120841,0.168496,0.17263,0.135322,Kotak Bluechip Fund - Regular - Growth,Kotak Mahindra MF,Equity
+120842,0.22519,0.077542,0.067015,Kotak Emerging Equity Fund - Regular - Growth,Kotak Mahindra MF,Equity
+120843,0.266776,0.295751,0.309075,Kotak Flexicap Fund - Regular - Growth,Kotak Mahindra MF,Equity
+120844,0.071254,0.066944,0.069153,Kotak Liquid Fund - Regular - Growth,Kotak Mahindra MF,Debt
+125497,0.286976,0.184299,0.190178,HDFC Top 100 Fund - Direct Plan - Growth,HDFC Mutual Fund,Equity
+125498,0.154551,0.112425,0.113018,HDFC Mid-Cap Opportunities Fund - Direct - Growth,HDFC Mutual Fund,Equity
+148567,0.20376,0.33992,0.309741,Mirae Asset Large Cap Fund - Regular - Growth,Mirae Asset MF,Equity
+148568,0.142798,0.147444,0.225169,Mirae Asset Emerging Bluechip Fund - Regular - Growth,Mirae Asset MF,Equity
+148569,0.397838,0.291714,0.319495,Mirae Asset Tax Saver Fund - Regular - Growth,Mirae Asset MF,Equity
+149322,0.181246,0.180397,0.133933,DSP Top 100 Equity Fund - Regular - Growth,DSP Mutual Fund,Equity
+149323,0.214974,0.268631,0.295811,DSP Midcap Fund - Regular - Growth,DSP Mutual Fund,Equity
+149324,0.651955,0.269935,0.322874,DSP Small Cap Fund - Regular - Growth,DSP Mutual Fund,Equity
