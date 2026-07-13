@@ -38,13 +38,19 @@ RISK_FREE_DAILY = 0.065 / 252
 # if database doesn't work, falls back to CSVs
 # ─────────────────────────────────────────────────────────────────────────
 def load_all_data():
+    """
+    Load NAV history, fund master, and benchmark data.
+
+    Tries the SQLite warehouse first; falls back to the cleaned CSVs in
+    data/processed/ if the database read fails for any reason.
+    """
     engine = create_engine(f"sqlite:///{DB_PATH}")
 
     try:
         nav_df = pd.read_sql("SELECT * FROM fact_nav", engine)
         print("loaded nav from database")
     except Exception:
-        nav_df = pd.read_csv(f"{PROCESSED}/clean_nav.csv")
+        nav_df = pd.read_csv(f"{PROCESSED}/clean_nav_history.csv")
         print("loaded nav from CSV (database failed)")
 
     try:
@@ -83,6 +89,15 @@ def load_all_data():
 # 252 because there are roughly 252 trading days in a year (not 365)
 # ─────────────────────────────────────────────────────────────────────────
 def compute_daily_returns(nav_df):
+    """
+    Compute per-fund daily returns and annualised return from NAV history.
+
+    daily_return = (today's NAV / yesterday's NAV) - 1
+    annualised_return = (product of all (1+r)) ^ (252/n) - 1, using the
+    standard ~252 trading-day convention. Funds with fewer than 10 return
+    observations get a null annualised return (not enough data to be
+    meaningful). Writes returns_computed.csv.
+    """
     print("\n--- Task 1: Daily Returns ---")
 
     nav_df = nav_df.copy()
@@ -128,6 +143,13 @@ def compute_daily_returns(nav_df):
 # this lets us compare short-term vs long-term performance
 # ─────────────────────────────────────────────────────────────────────────
 def compute_cagr(nav_df, fund_master):
+    """
+    Compute 1/3/5-year CAGR per fund from NAV history.
+
+    CAGR = (ending NAV / starting NAV) ^ (1 / years) - 1, computed over
+    each trailing window independently so short- and long-term performance
+    can be compared side by side. Writes cagr_report.csv.
+    """
     print("\n--- Task 2: CAGR ---")
 
     latest_date = nav_df["date"].max()
@@ -171,8 +193,8 @@ def compute_cagr(nav_df, fund_master):
     )
 
     cagr_df.to_csv(f"{PROCESSED}/cagr_report.csv", index=False)
-    print(cagr_df[["scheme_name", "cagr_1yr", "cagr_3yr", "cagr_5yr"]].to_string(index=False))
-    print(f"saved cagr_report.csv")
+    print(cagr_df[["scheme_name", "cagr_1yr", "cagr_3yr", "cagr_5yr"]].head(5).to_string(index=False))
+    print(f"... saved {len(cagr_df)} funds -> cagr_report.csv")
     return cagr_df
 
 
@@ -186,6 +208,15 @@ def compute_cagr(nav_df, fund_master):
 # anything above 1 is generally considered good
 # ─────────────────────────────────────────────────────────────────────────
 def compute_sharpe(nav_with_returns, fund_master):
+    """
+    Compute annualised Sharpe ratio per fund.
+
+    Sharpe = (mean daily excess return / std dev of daily returns) * sqrt(252).
+    Excess return uses a fixed daily risk-free rate (RISK_FREE_DAILY, based
+    on a ~6.5% annual RBI repo-rate assumption). Funds with fewer than 30
+    return observations or zero volatility get a null Sharpe. Writes
+    sharpe_values.csv.
+    """
     print("\n--- Task 3: Sharpe Ratio ---")
 
     results = []
@@ -214,8 +245,8 @@ def compute_sharpe(nav_with_returns, fund_master):
     )
 
     sharpe_df.to_csv(f"{PROCESSED}/sharpe_values.csv", index=False)
-    print(sharpe_df[["scheme_name", "sharpe_ratio"]].to_string(index=False))
-    print("saved sharpe_values.csv")
+    print(sharpe_df[["scheme_name", "sharpe_ratio"]].head(5).to_string(index=False))
+    print(f"... saved {len(sharpe_df)} funds -> sharpe_values.csv")
     return sharpe_df
 
 
@@ -229,6 +260,14 @@ def compute_sharpe(nav_with_returns, fund_master):
 # Sortino = annualised excess return / downside std dev
 # ─────────────────────────────────────────────────────────────────────────
 def compute_sortino(nav_with_returns, fund_master):
+    """
+    Compute annualised Sortino ratio per fund.
+
+    Like Sharpe, but volatility is measured only over downside (negative)
+    return days, since investors aren't penalised for upside swings.
+    Sortino = annualised excess return / annualised downside std dev.
+    Writes sortino_values.csv.
+    """
     print("\n--- Task 4: Sortino Ratio ---")
 
     results = []
@@ -266,8 +305,8 @@ def compute_sortino(nav_with_returns, fund_master):
     )
 
     sortino_df.to_csv(f"{PROCESSED}/sortino_values.csv", index=False)
-    print(sortino_df[["scheme_name", "sortino_ratio"]].to_string(index=False))
-    print("saved sortino_values.csv")
+    print(sortino_df[["scheme_name", "sortino_ratio"]].head(5).to_string(index=False))
+    print(f"... saved {len(sortino_df)} funds -> sortino_values.csv")
     return sortino_df
 
 
@@ -286,6 +325,16 @@ def compute_sortino(nav_with_returns, fund_master):
 #   positive alpha = fund manager added value beyond what market gave
 # ─────────────────────────────────────────────────────────────────────────
 def compute_alpha_beta(nav_with_returns, benchmark, fund_master):
+    """
+    Compute Alpha and Beta per fund via linear regression against a benchmark.
+
+    Regresses each fund's daily returns (y) against the chosen benchmark's
+    daily returns (x, preferring NIFTY100 then NIFTY50). The regression
+    slope is Beta (systematic market exposure); the annualised intercept
+    is Alpha (manager skill beyond what the market explains). Funds with
+    fewer than 30 overlapping return observations get null values. Writes
+    alpha_beta.csv.
+    """
     print("\n--- Task 5: Alpha & Beta ---")
 
     # pick which benchmark index to use
@@ -343,8 +392,8 @@ def compute_alpha_beta(nav_with_returns, benchmark, fund_master):
     )
 
     ab_df.to_csv(f"{PROCESSED}/alpha_beta.csv", index=False)
-    print(ab_df[["scheme_name", "alpha", "beta", "r_squared"]].to_string(index=False))
-    print("saved alpha_beta.csv")
+    print(ab_df[["scheme_name", "alpha", "beta", "r_squared"]].head(5).to_string(index=False))
+    print(f"... saved {len(ab_df)} funds -> alpha_beta.csv")
     return ab_df
 
 
@@ -358,6 +407,13 @@ def compute_alpha_beta(nav_with_returns, benchmark, fund_master):
 # tells investors "this is the worst pain you might have felt"
 # ─────────────────────────────────────────────────────────────────────────
 def compute_max_drawdown(nav_df, fund_master):
+    """
+    Compute maximum drawdown per fund: the worst peak-to-trough NAV decline.
+
+    At each point, drawdown = current NAV / running-max NAV - 1. Max
+    drawdown is the minimum (most negative) of this series, along with the
+    date it occurred. Writes max_drawdown.csv.
+    """
     print("\n--- Task 6: Maximum Drawdown ---")
 
     results = []
@@ -393,8 +449,8 @@ def compute_max_drawdown(nav_df, fund_master):
     dd_df = dd_df.sort_values("max_drawdown").reset_index(drop=True)
 
     dd_df.to_csv(f"{PROCESSED}/max_drawdown.csv", index=False)
-    print(dd_df[["scheme_name", "max_drawdown", "worst_date"]].to_string(index=False))
-    print("saved max_drawdown.csv")
+    print(dd_df[["scheme_name", "max_drawdown", "worst_date"]].head(5).to_string(index=False))
+    print(f"... saved {len(dd_df)} funds -> max_drawdown.csv")
     return dd_df
 
 
@@ -412,6 +468,14 @@ def compute_max_drawdown(nav_df, fund_master):
 #   10% - Max drawdown (smaller loss is better - inverse rank)
 # ─────────────────────────────────────────────────────────────────────────
 def build_scorecard(cagr_df, sharpe_df, ab_df, dd_df, fund_master):
+    """
+    Build a single 0-100 composite score per fund from 5 weighted metrics.
+
+    Each metric is converted to a percentile rank (0-1) across all funds,
+    then combined as: 30% 3yr CAGR + 25% Sharpe + 20% Alpha + 15% expense
+    ratio (inverse, lower is better) + 10% max drawdown (inverse, smaller
+    loss is better). Writes fund_scorecard.csv, ranked best to worst.
+    """
     print("\n--- Task 7: Fund Scorecard ---")
 
     # start with fund master as base
@@ -453,8 +517,8 @@ def build_scorecard(cagr_df, sharpe_df, ab_df, dd_df, fund_master):
     sc.to_csv(f"{PROCESSED}/fund_scorecard.csv")
     print(sc[["scheme_name", "cagr_3yr", "sharpe_ratio",
               "alpha", "expense_ratio_pct", "max_drawdown",
-              "composite_score"]].to_string())
-    print("saved fund_scorecard.csv")
+              "composite_score"]].head(5).to_string())
+    print(f"... saved {len(sc)} funds -> fund_scorecard.csv")
     return sc
 
 
@@ -466,6 +530,13 @@ def build_scorecard(cagr_df, sharpe_df, ab_df, dd_df, fund_master):
 # also show tracking error = how much each fund deviates from benchmark daily
 # ─────────────────────────────────────────────────────────────────────────
 def plot_benchmark_chart(nav_with_returns, benchmark, scorecard):
+    """
+    Plot the top-5 scorecard funds vs. Nifty 50 over a trailing 3-year window.
+
+    Produces a 2-panel chart: (1) normalised NAV performance (base=100) for
+    each fund plus the benchmark, and (2) each fund's annualised tracking
+    error vs. the benchmark. Saves charts/benchmark_chart.png.
+    """
     print("\n--- Task 8: Benchmark Chart ---")
 
     end_date   = nav_with_returns["date"].max()
@@ -566,7 +637,7 @@ def plot_benchmark_chart(nav_with_returns, benchmark, scorecard):
 # ─────────────────────────────────────────────────────────────────────────
 # run everything
 # ─────────────────────────────────────────────────────────────────────────
-if __name__ == "__main__":
+def main():
     print("=" * 55)
     print("  Day 4 — Fund Performance Analytics")
     print("=" * 55)
@@ -585,3 +656,7 @@ if __name__ == "__main__":
     print("\n" + "=" * 55)
     print("  all done! check data/processed/ and charts/")
     print("=" * 55)
+
+
+if __name__ == "__main__":
+    main()

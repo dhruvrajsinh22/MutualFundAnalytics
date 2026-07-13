@@ -41,7 +41,35 @@ CREATE TABLE IF NOT EXISTS dim_fund (
     sebi_category_code TEXT
 
 );
+-- ============================================================
+-- Dimension Table: Date
+-- One row per calendar date; lets any fact table join to
+-- year/month/quarter/weekday without repeating date-math logic
+-- in every query. Populated for 2020-01-01 through 2027-12-31
+-- by scripts/load_database.py (covers all NAV, AUM, SIP,
+-- transaction, and benchmark dates in the project with margin
+-- for future data refreshes).
+-- ============================================================
 
+CREATE TABLE IF NOT EXISTS dim_date (
+
+    date_id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    date DATE NOT NULL UNIQUE,
+
+    year INTEGER NOT NULL,
+
+    month INTEGER NOT NULL,
+
+    quarter INTEGER NOT NULL,
+
+    month_name TEXT NOT NULL,
+
+    day_of_week TEXT NOT NULL,
+
+    is_weekday INTEGER NOT NULL
+
+);
 -- ============================================================
 -- NAV History
 -- ============================================================
